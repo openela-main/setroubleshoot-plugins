@@ -5,16 +5,15 @@
 
 Summary: Analysis plugins for use with setroubleshoot
 Name: setroubleshoot-plugins
-Version: 3.3.14
-Release: 11%{?dist}
+Version: 3.3.15
+Release: 3%{?dist}
 License: GPL-2.0-or-later
-URL: https://github.com/fedora-selinux/setroubleshoot
-Source0: https://releases.pagure.org/setroubleshoot/%{name}-%{version}.tar.gz
-# git format-patch -N setroubleshoot-plugins-<version> -- plugins
-# i=1; for j in 00*patch; do printf "Patch%04d: %s\n" $i $j; i=$((i+1));done
-Patch0001: 0001-restorecon.py-exclude-more-paths.patch
-Patch0002: 0002-Improve-disable_ipv6-plugin-then_text.patch
-Patch0003: 0003-Update-generated-configuration-files.patch
+URL: https://gitlab.com/setroubleshoot/plugins
+Source0: https://gitlab.com/-/project/24478430/uploads/1d856bff1c9fb16a8c6fc877d7fe91ca/setroubleshoot-plugins-3.3.15.tar.gz
+# git format-patch -N setroubleshoot-plugins-<version>
+# for j in 00*patch; do printf "Patch: %s\n" $j; done
+Patch: 0001-Split-multi-command-fix_cmds-into-lists.patch
+Patch: 0002-catchall-Discourage-creating-custom-policy-modules.patch
 BuildArch: noarch
 
 # gcc is needed only for ./configure
@@ -23,8 +22,8 @@ BuildRequires: gcc
 BuildRequires: make
 BuildRequires: perl-XML-Parser
 BuildRequires: intltool gettext python3-devel
-# Introduction of get_package_nvr functions
-Requires: setroubleshoot-server >= 3.3.23
+# Support for multiple commands in fix_cmd
+Conflicts: setroubleshoot-server < 3.3.37
 
 %description
 This package provides a set of analysis plugins for use with
@@ -52,6 +51,18 @@ rm -rf %{buildroot}
 %{_datadir}/setroubleshoot/plugins
 
 %changelog
+* Thu Jun 18 2026 Vit Mojzis <vmojzis@redhat.com> - 3.3.15-3
+- catchall: Discourage creating custom policy modules (RHEL-80549)
+
+* Thu May 07 2026 Vit Mojzis <vmojzis@redhat.com> - 3.3.15-2
+- Split multi-command fix_cmds into lists (RHEL-155206)
+
+* Mon Jan 06 2025 Petr Lautrbach <lautrbach@redhat.com> - 3.3.15-1
+- restorecon.py: exclude more paths
+- Improve disable_ipv6 plugin then_text
+- Update generated configuration files
+- Update translations
+
 * Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 3.3.14-11
 - Bump release for October 2024 mass rebuild:
   Resolves: RHEL-64018
